@@ -94,6 +94,35 @@ class _BookingFormPageState extends State<BookingFormPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(seconds: 2),
+                builder: (context, value, child) =>
+                    Opacity(opacity: value, child: child),
+                child: Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF575527),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(Icons.hotel, color: Color(0xFFECC4C3), size: 32),
+                      SizedBox(width: 12),
+                      Text(
+                        'Welcome! Book your stay',
+                        style: TextStyle(
+                          color: Color(0xFFECC4C3),
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
               TextFormField(
                 controller: _nameController,
                 decoration: const InputDecoration(
@@ -158,10 +187,20 @@ class _BookingFormPageState extends State<BookingFormPage> {
                 onSelectionChanged: (Set<RoomPreference> next) =>
                     setState(() => _room = next.first),
               ),
-              SwitchListTile(
-                title: const Text('Include breakfast'),
-                value: _breakfast,
-                onChanged: (bool value) => setState(() => _breakfast = value),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 500),
+                decoration: BoxDecoration(
+                  color: _breakfast
+                      ? const Color(0xFFE4E1B5)
+                      : const Color(0x00E4E1B5),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: SwitchListTile(
+                  title: const Text('Include breakfast'),
+                  value: _breakfast,
+                  onChanged: (bool value) =>
+                      setState(() => _breakfast = value),
+                ),
               ),
               CheckboxListTile(
                 title: const Text('I accept the hotel policy'),
